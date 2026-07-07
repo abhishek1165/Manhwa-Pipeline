@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ImagePrompts",
+  "type": "object",
+  "required": ["shot_prompts"],
+  "properties": {
+    "shot_prompts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["shot_id", "prompt"],
+        "properties": {
+          "shot_id": {"type": "string", "description": "Matches a shot_id in shot_list.json"},
+          "prompt": {"type": "string", "description": "Full self-contained prompt including style descriptors"},
+          "negative_prompt": {"type": "string"},
+          "aspect_ratio": {"type": "string", "default": "16:9"}
+        }
+      }
+    },
+    "thumbnail_prompts": {
+      "type": "array",
+      "description": "3 distinct thumbnail concepts to A/B against each other",
+      "items": {
+        "type": "object",
+        "required": ["id", "prompt", "concept"],
+        "properties": {
+          "id": {"type": "string"},
+          "prompt": {"type": "string"},
+          "concept": {"type": "string", "description": "One line explaining the hook/idea behind this concept"},
+          "text_overlay_suggestion": {"type": "string"}
+        }
+      }
+    }
+  }
+}

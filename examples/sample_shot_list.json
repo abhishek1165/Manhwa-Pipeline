@@ -1,0 +1,49 @@
+{
+  "shots": [
+    {
+      "shot_id": "shot_001",
+      "segment_id": "seg_01",
+      "start_sec": 0,
+      "duration_sec": 6.4,
+      "visual_description": "Wide shot of a lone stone lighthouse on a storm-battered cliff, waves crashing far below, lightning on the horizon",
+      "camera_movement": "zoom_in",
+      "narration_snippet": "For sixty years, this lighthouse never went dark."
+    },
+    {
+      "shot_id": "shot_002",
+      "segment_id": "seg_02",
+      "start_sec": 0,
+      "duration_sec": 6.5,
+      "visual_description": "Mira climbing a narrow spiral staircase inside the lighthouse, wind whistling through cracks in old stone",
+      "camera_movement": "pan_right",
+      "narration_snippet": "Mira had made this climb a thousand times."
+    },
+    {
+      "shot_id": "shot_003",
+      "segment_id": "seg_02",
+      "start_sec": 6.5,
+      "duration_sec": 6.3,
+      "visual_description": "Close-up on the lamp room: the great lens sitting dark and still, storm visible through the surrounding glass",
+      "camera_movement": "static",
+      "narration_snippet": "the lamp was dark."
+    },
+    {
+      "shot_id": "shot_004",
+      "segment_id": "seg_03",
+      "start_sec": 0,
+      "duration_sec": 7.6,
+      "visual_description": "Close-up of Mira's hand pressed against cold glass, eyes closed, lips moving in quiet recitation",
+      "camera_movement": "zoom_in",
+      "narration_snippet": "She didn't reach for tools. She reached for words."
+    },
+    {
+      "shot_id": "shot_005",
+      "segment_id": "seg_03",
+      "start_sec": 7.6,
+      "duration_sec": 7.6,
+      "visual_description": "The lamp bursts back to life, a golden beam sweeping out across the storm toward a distant, half-hidden ship",
+      "camera_movement": "zoom_out",
+      "narration_snippet": "it found a ship in the dark that no one else knew was there."
+    }
+  ]
+}

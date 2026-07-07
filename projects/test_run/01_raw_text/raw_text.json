@@ -1,0 +1,13 @@
+{
+  "source": "examples/sample_chapter.txt",
+  "source_type": "pdf",
+  "pages": [
+    {
+      "page_number": 1,
+      "text": "The Lighthouse at the Edge of the World (sample\nchapter, written for this example)\nMira had climbed the lighthouse stairs a thousand\ntimes, but never at night, and never\nduring a storm like this one. The wind screamed\nthrough the gaps in the old stone, and\nsomewhere below, the sea was swallowing the dock\nwhole.\nAt the top, the lamp had gone dark. That had never\nhappened before — not in sixty years,\nnot since her grandmother lit it the night the\nLarkspur went down.\nMira pressed her hand against the cold glass and\nwhispered the old words her grandmother\ntaught her, the ones that weren't really about the\nlamp at all. For a moment, nothing\nhappened. Then, deep in the mechanism, something\nclicked — like a held breath finally\nreleased — and the light came back, brighter than\nshe'd ever seen it, cutting a golden\npath straight through the storm toward a ship she\nhadn't even known was out there.",
+      "extraction_method": "text"
+    }
+  ],
+  "full_text": "The Lighthouse at the Edge of the World (sample\nchapter, written for this example)\nMira had climbed the lighthouse stairs a thousand\ntimes, but never at night, and never\nduring a storm like this one. The wind screamed\nthrough the gaps in the old stone, and\nsomewhere below, the sea was swallowing the dock\nwhole.\nAt the top, the lamp had gone dark. That had never\nhappened before — not in sixty years,\nnot since her grandmother lit it the night the\nLarkspur went down.\nMira pressed her hand against the cold glass and\nwhispered the old words her grandmother\ntaught her, the ones that weren't really about the\nlamp at all. For a moment, nothing\nhappened. Then, deep in the mechanism, something\nclicked — like a held breath finally\nreleased — and the light came back, brighter than\nshe'd ever seen it, cutting a golden\npath straight through the storm toward a ship she\nhadn't even known was out there.",
+  "word_count": 161
+}

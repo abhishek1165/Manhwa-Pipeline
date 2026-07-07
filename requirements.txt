@@ -1,0 +1,27 @@
+# LLM (Groq)
+groq>=0.9
+# ORIGINAL (Gemini): uncomment below to switch back
+# google-genai>=0.8
+# ORIGINAL (Anthropic Claude): uncomment below to switch back
+# anthropic>=0.40
+
+# PDF text + page rasterization (used for OCR fallback on scanned pages)
+pymupdf>=1.24
+
+# Clean article/chapter text extraction from URLs
+trafilatura>=1.8
+
+# HTTP calls to ElevenLabs TTS API
+requests>=2.31
+
+# .env config loading
+python-dotenv>=1.0
+
+# Optional: validate stage outputs against schemas/*.schema.json
+jsonschema>=4.20
+
+# NOTE: ffmpeg is a separate system binary, not a pip package.
+#   macOS:   brew install ffmpeg
+#   Ubuntu:  sudo apt install ffmpeg
+#   Windows: https://ffmpeg.org/download.html (add to PATH)
+# Verify with: ffmpeg -version

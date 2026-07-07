@@ -1,0 +1,55 @@
+{
+  "working_title": "The Light in the Storm",
+  "hook": "Imagine being alone in a stormy night, with the only sound being the wind screaming through the gaps of an old lighthouse, and the only light coming from a beacon that's been dark for sixty years",
+  "segments": [
+    {
+      "id": "seg_01",
+      "section_type": "hook",
+      "narration_text": "Imagine being alone in a stormy night, with the only sound being the wind screaming through the gaps of an old lighthouse, and the only light coming from a beacon that's been dark for sixty years",
+      "beat_ids": [],
+      "est_duration_sec": 14.4
+    },
+    {
+      "id": "seg_02",
+      "section_type": "body",
+      "narration_text": "This is the world Mira finds herself in, as she ascends the lighthouse stairs, the storm raging on outside, and an eerie darkness at the top, a darkness that hasn't been seen in sixty years",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "est_duration_sec": 14.0
+    },
+    {
+      "id": "seg_03",
+      "section_type": "body",
+      "narration_text": "But Mira's not just any ordinary person, she's the keeper of her grandmother's legacy, and with those words, she holds the power to bring light back to the darkness, to restore hope in a desperate situation",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "est_duration_sec": 14.4
+    },
+    {
+      "id": "seg_04",
+      "section_type": "body",
+      "narration_text": "And when the light flickers back to life, it reveals a sight that's both beautiful and melancholic, a ship struggling to stay afloat in the storm, a symbol of the fragility of life and the power of human resilience",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "est_duration_sec": 15.6
+    },
+    {
+      "id": "seg_05",
+      "section_type": "transition",
+      "narration_text": "This moment marks a turning point in the story, a moment where Mira's actions have unforeseen consequences, and the fate of those around her hangs in the balance",
+      "beat_ids": [],
+      "est_duration_sec": 11.2
+    },
+    {
+      "id": "seg_06",
+      "section_type": "cta",
+      "narration_text": "So, what do you think will happen next, will Mira's actions be enough to save the ship, or will the storm consume everything in its path, let's dive into the story and find out",
+      "beat_ids": [],
+      "est_duration_sec": 13.6
+    }
+  ]
+}

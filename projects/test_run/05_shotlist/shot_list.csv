@@ -1,0 +1,24 @@
+shot_id,segment_id,start_sec,duration_sec,visual_description,camera_movement,narration_snippet
+shot_001,seg_01,0.0,4.0,"A dark and stormy night with lightning illuminating an old, abandoned lighthouse in the distance",pan_left,Imagine being alone in a stormy night
+shot_002,seg_01,4.0,4.8,"A close-up of the old lighthouse's door, with wind-blown rain hitting it and the sound of the wind screaming through the gaps",zoom_in,with the only sound being the wind screaming through the gaps of an old lighthouse
+shot_003,seg_01,8.8,3.2,"The interior of the lighthouse, dark and dusty, with cobwebs covering old furniture and a staircase leading up to the beacon",pan_right,and the only light coming from a beacon
+shot_004,seg_01,12.0,2.4,"A dark and rusty old beacon, with a sign indicating it has been dark for sixty years",static,that's been dark for sixty years
+shot_005,seg_02,0.0,4.0,A lighthouse at night with a stormy sea in the background and lightning illuminating the dark sky,zoom_in,"This is the world Mira finds herself in, as she ascends the lighthouse stairs"
+shot_006,seg_02,4.0,5.0,"Mira climbing the lighthouse stairs with the storm visible through the windows, her face lit by flashes of lightning",pan_left,"as she ascends the lighthouse stairs, the storm raging on outside"
+shot_007,seg_02,9.0,3.0,"A close-up of the top of the stairs with an eerie, darkened room at the top, shadows cast everywhere",static,and an eerie darkness at the top
+shot_008,seg_02,12.0,2.0,"A shadowy figure or presence looming in the darkness, with an old clock or calendar in the foreground showing sixty years",zoom_out,a darkness that hasn't been seen in sixty years
+shot_009,seg_03,0.0,4.8,A mysterious old woman handing a glowing crystal to a young girl,pan_left,"But Mira's not just any ordinary person, she's the keeper of her grandmother's legacy"
+shot_010,seg_03,4.8,4.8,A close-up of the glowing crystal with words etched into its surface,zoom_in,"and with those words, she holds the power"
+shot_011,seg_03,9.6,2.4,A dark fantasy landscape with a faint light on the horizon,static,to bring light back to the darkness
+shot_012,seg_03,12.0,2.4,A desperate crowd looking up at a figure in the distance with a glowing light,pan_right,to restore hope in a desperate situation
+shot_013,seg_04,0.0,4.0,a dark scene with a faint light flickering in the distance,pan_left,And when the light flickers back to life
+shot_014,seg_04,4.0,6.0,"a ship in the storm, struggling to stay afloat with waves crashing against it",zoom_in,"it reveals a sight that's both beautiful and melancholic, a ship struggling to stay afloat in the storm"
+shot_015,seg_04,10.0,5.0,"a close-up of a figure on the ship, clinging to the rigging for dear life",static,a symbol of the fragility of life
+shot_016,seg_04,15.0,0.6,"the ship in the distance, still afloat, with the storm raging on",zoom_out,and the power of human resilience
+shot_017,seg_05,0.0,3.0,A dramatic illustration of Mira standing at a crossroads with dark stormy skies in the background,pan_left,This moment marks a turning point in the story
+shot_018,seg_05,3.0,4.0,A close-up of Mira's worried face with a hint of determination in her eyes,zoom_in,a moment where Mira's actions have unforeseen consequences
+shot_019,seg_05,7.0,4.0,"An image of people around Mira, their faces filled with concern and uncertainty",pan_right,and the fate of those around her hangs in the balance
+shot_020,seg_05,11.0,0.2,"A wide shot of the entire scene with Mira at the center, the stormy skies looming above",static,
+shot_021,seg_06,0.0,4.0,"A space ship in distress, with a stormy background and Mira standing on the bridge, looking concerned",pan_left,"So, what do you think will happen next, will Mira's actions be enough to save the ship"
+shot_022,seg_06,4.0,4.8,"A close-up of Mira's face, with a determined look, and a faint image of the ship's controls in the background",zoom_in,or will the storm consume everything in its path
+shot_023,seg_06,8.8,4.8,"A wide shot of the space ship being hit by lightning, with debris and sparks flying everywhere",static,let's dive into the story and find out

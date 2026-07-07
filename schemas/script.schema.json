@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Script",
+  "type": "object",
+  "required": ["working_title", "hook", "segments"],
+  "properties": {
+    "working_title": {"type": "string"},
+    "hook": {
+      "type": "string",
+      "description": "First ~10-15 seconds of narration — the retention hook"
+    },
+    "segments": {
+      "type": "array",
+      "description": "Ordered narration segments. Each becomes one TTS call and, later, one or more shots.",
+      "items": {
+        "type": "object",
+        "required": ["id", "section_type", "narration_text"],
+        "properties": {
+          "id": {"type": "string", "description": "e.g. 'seg_01'"},
+          "section_type": {"type": "string", "enum": ["hook", "body", "transition", "cta"]},
+          "narration_text": {"type": "string", "description": "Original narration in your channel's voice"},
+          "beat_ids": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Which chapter_notes key_beats this segment covers"
+          },
+          "est_duration_sec": {
+            "type": "number",
+            "description": "Rough estimate before real TTS duration is known (~150 wpm)"
+          }
+        }
+      }
+    }
+  }
+}

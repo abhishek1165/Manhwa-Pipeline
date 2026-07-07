@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChapterNotes",
+  "type": "object",
+  "required": ["summary", "key_beats", "characters", "settings", "themes"],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "2-4 sentence original summary of the chapter, in your own words."
+    },
+    "key_beats": {
+      "type": "array",
+      "description": "Ordered scene/story beats — the backbone the script will follow.",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "importance"],
+        "properties": {
+          "id": {"type": "string", "description": "e.g. 'beat_01'"},
+          "description": {"type": "string"},
+          "emotional_tone": {"type": "string", "description": "e.g. tense, hopeful, melancholic"},
+          "importance": {"type": "string", "enum": ["low", "medium", "high"]}
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string", "description": "Appearance + role, for image-prompt consistency"}
+        }
+      }
+    },
+    "settings": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Distinct locations/environments that appear"
+    },
+    "themes": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "notable_moments": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Moments worth lingering on visually or in narration — NOT verbatim quotes"
+    }
+  }
+}

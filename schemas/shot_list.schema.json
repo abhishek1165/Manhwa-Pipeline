@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ShotList",
+  "type": "object",
+  "required": ["shots"],
+  "properties": {
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["shot_id", "segment_id", "start_sec", "duration_sec", "visual_description", "camera_movement"],
+        "properties": {
+          "shot_id": {"type": "string", "description": "e.g. 'shot_001'"},
+          "segment_id": {"type": "string", "description": "Parent script segment id"},
+          "start_sec": {"type": "number", "description": "Offset from the start of the segment's audio"},
+          "duration_sec": {"type": "number"},
+          "visual_description": {"type": "string", "description": "What's on screen, plain language"},
+          "camera_movement": {
+            "type": "string",
+            "enum": ["zoom_in", "zoom_out", "pan_left", "pan_right", "static"]
+          },
+          "narration_snippet": {"type": "string", "description": "The words spoken during this shot, for reviewer context"}
+        }
+      }
+    }
+  }
+}

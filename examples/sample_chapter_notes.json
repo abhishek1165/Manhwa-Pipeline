@@ -1,0 +1,34 @@
+{
+  "summary": "A lighthouse keeper's granddaughter faces the lamp going dark for the first time in sixty years during a violent storm, and restores it using a half-understood ritual passed down through her family.",
+  "key_beats": [
+    {
+      "id": "beat_01",
+      "description": "Mira climbs the lighthouse stairs alone at night during an unusually violent storm.",
+      "emotional_tone": "tense",
+      "importance": "medium"
+    },
+    {
+      "id": "beat_02",
+      "description": "She discovers the lamp is dark for the first time in sixty years, since before her grandmother's era.",
+      "emotional_tone": "alarmed",
+      "importance": "high"
+    },
+    {
+      "id": "beat_03",
+      "description": "Mira recites a half-understood inherited ritual and the lamp relights, revealing a ship that needed it.",
+      "emotional_tone": "awe",
+      "importance": "high"
+    }
+  ],
+  "characters": [
+    {"name": "Mira", "description": "Young lighthouse keeper, inheritor of a family tradition she doesn't fully understand"}
+  ],
+  "settings": [
+    "A stone lighthouse on a storm-battered coastline",
+    "The lamp room at the top of the lighthouse"
+  ],
+  "themes": ["inherited duty", "faith in tradition", "quiet heroism"],
+  "notable_moments": [
+    "The moment the mechanism clicks back to life, described like a held breath released"
+  ]
+}

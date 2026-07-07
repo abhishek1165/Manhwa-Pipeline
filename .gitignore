@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+
+# Generated media is large and regenerable from the JSON — don't version it.
+projects/*/04_narration/audio/
+projects/*/07_images/
+projects/*/08_clips/
+projects/*/09_final/*.mp4
+*.mp3
+*.png
+*.jpg
+*.mp4
+!examples/**

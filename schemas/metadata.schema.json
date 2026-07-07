@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VideoMetadata",
+  "type": "object",
+  "required": ["titles", "description", "hashtags", "tags"],
+  "properties": {
+    "titles": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "3-5 title options, ranked best-first"
+    },
+    "description": {"type": "string", "description": "YouTube description, including a clear original-commentary framing"},
+    "hashtags": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "YouTube video tags (not hashtags) for search"
+    },
+    "youtube_chapters": {
+      "type": "array",
+      "description": "Computed from real narration durations, formatted 'mm:ss - label'",
+      "items": {"type": "string"}
+    }
+  }
+}

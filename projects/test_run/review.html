@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review — The Light in the Storm</title>
+<style>
+  :root {
+    --bg: #18161a; --surface: #221f24; --surface-raised: #2a262c;
+    --border: #3a353d; --text: #edeae4; --text-2: #a39e9c; --text-3: #726d6b;
+    --amber: #e0a458; --green: #7cb88a; --coral: #c1584f;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-sans); line-height: 1.5; padding: 32px 20px 80px;
+  }
+  a { color: var(--amber); }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header.top {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px;
+    border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-3);
+  }
+  h1 { font-size: 22px; font-weight: 600; margin: 4px 0 0; flex-basis: 100%; }
+  .stats { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); display: flex; gap: 16px; }
+  .status-pill {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em;
+    padding: 4px 10px; border-radius: 3px; border: 1px solid; margin-left: auto;
+  }
+  .status-pill.approved { color: var(--green); border-color: var(--green); background: rgba(124,184,138,0.08); }
+  .status-pill.pending { color: var(--amber); border-color: var(--amber); background: rgba(224,164,88,0.08); }
+
+  .segment { margin-bottom: 40px; }
+  .segment-head { margin-bottom: 16px; }
+  .segment-id {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .segment-text { font-size: 16px; color: var(--text); margin: 6px 0 10px; max-width: 68ch; }
+  audio { height: 32px; width: 100%; max-width: 420px; }
+  .no-audio { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+
+  .frame-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px;
+  }
+  .frame {
+    position: relative; background: var(--surface-raised); border: 1px solid var(--border);
+    border-radius: 6px; padding-left: 10px; cursor: pointer; overflow: hidden;
+  }
+  .frame:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .frame-rail {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+    background-image: radial-gradient(circle, var(--bg) 2px, transparent 2.5px);
+    background-size: 100% 16px; background-position: center;
+  }
+  .frame-media {
+    aspect-ratio: 16/9; background: var(--surface); display: flex;
+    align-items: center; justify-content: center; overflow: hidden;
+  }
+  .frame-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .placeholder-text {
+    font-size: 11px; color: var(--text-3); padding: 12px; text-align: center;
+    border: 1px dashed var(--border); margin: 8px; border-radius: 4px; line-height: 1.4;
+  }
+  .frame.is-pending .frame-tab { color: var(--coral); }
+  .frame-tab {
+    position: absolute; top: 6px; left: 16px; font-family: var(--font-mono);
+    font-size: 11px; color: var(--text-2); background: rgba(0,0,0,0.55);
+    padding: 1px 5px; border-radius: 3px;
+  }
+  .frame-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px; font-family: var(--font-mono); font-size: 11px; color: var(--text-2);
+  }
+  .cam { display: flex; align-items: center; gap: 5px; }
+  .frame-detail {
+    max-height: 0; overflow: hidden; transition: max-height 0.25s ease;
+    padding: 0 10px; font-size: 13px; color: var(--text-2);
+  }
+  .frame.is-open .frame-detail { max-height: 400px; padding-bottom: 12px; }
+  .snippet { font-style: italic; color: var(--text); margin: 0 0 6px; }
+  .desc { margin: 0; }
+  .detail-label {
+    font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--text-3);
+  }
+  .empty-note { color: var(--text-2); font-size: 14px; }
+
+  footer {
+    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--text-2);
+  }
+  footer code {
+    font-family: var(--font-mono); background: var(--surface); padding: 2px 6px;
+    border-radius: 3px; color: var(--text);
+  }
+  @media (prefers-reduced-motion: reduce) { .frame-detail { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Review sheet &middot; test_run</div>
+    <h1>The Light in the Storm</h1>
+    <div class="stats">
+      <span>23 shots</span>
+      <span>0/23 rendered</span>
+      <span>~1:23 min</span>
+    </div>
+    <span class="status-pill pending">Not yet approved</span>
+  </header>
+
+  
+<section class="segment">
+  <div class="segment-head">
+    <span class="segment-id">seg_01</span>
+    <p class="segment-text">Imagine being alone in a stormy night, with the only sound being the wind screaming through the gaps of an old lighthouse, and the only light coming from a beacon that&#x27;s been dark for sixty years</p>
+    <span class="no-audio">Narration audio not generated yet</span>
+  </div>
+  <div class="frame-grid">
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A dark and stormy night with lightning illuminating an old, abandoned lighthouse in the distance</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">001</div>
+  <div class="frame-meta">
+    <span class="cam" title="Pan left"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pan left</span>
+    <span class="dur">4.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;Imagine being alone in a stormy night&rdquo;</p>
+    <p class="desc">A dark and stormy night with lightning illuminating an old, abandoned lighthouse in the distance<br><br><span class="detail-label">Image prompt</span><br>A dark and stormy night with lightning illuminating an old, abandoned lighthouse in the distance, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A close-up of the old lighthouse&#x27;s door, with wind-blown rain hitting it and the sound of the wind screaming through the gaps</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">002</div>
+  <div class="frame-meta">
+    <span class="cam" title="Zoom in"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 2H6M2 2V6M14 2H10M14 2V6M2 14H6M2 14V10M14 14H10M14 14V10" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Zoom in</span>
+    <span class="dur">4.8s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;with the only sound being the wind screaming through the gaps of an old lighthouse&rdquo;</p>
+    <p class="desc">A close-up of the old lighthouse&#x27;s door, with wind-blown rain hitting it and the sound of the wind screaming through the gaps<br><br><span class="detail-label">Image prompt</span><br>A close-up of the old lighthouse&#x27;s door, with wind-blown rain hitting it and the sound of the wind screaming through the gaps, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">The interior of the lighthouse, dark and dusty, with cobwebs covering old furniture and a staircase leading up to the beacon</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">003</div>
+  <div class="frame-meta">
+    <span class="cam" title="Pan right"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pan right</span>
+    <span class="dur">3.2s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;and the only light coming from a beacon&rdquo;</p>
+    <p class="desc">The interior of the lighthouse, dark and dusty, with cobwebs covering old furniture and a staircase leading up to the beacon<br><br><span class="detail-label">Image prompt</span><br>The interior of the lighthouse, dark and dusty, with cobwebs covering old furniture and a staircase leading up to the beacon, with the camera panning right. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A dark and rusty old beacon, with a sign indicating it has been dark for sixty years</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">004</div>
+  <div class="frame-meta">
+    <span class="cam" title="Static"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>Static</span>
+    <span class="dur">2.4s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;that&#x27;s been dark for sixty years&rdquo;</p>
+    <p class="desc">A dark and rusty old beacon, with a sign indicating it has been dark for sixty years<br><br><span class="detail-label">Image prompt</span><br>A dark and rusty old beacon, with a sign indicating it has been dark for sixty years, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article></div>
+</section>
+<section class="segment">
+  <div class="segment-head">
+    <span class="segment-id">seg_02</span>
+    <p class="segment-text">This is the world Mira finds herself in, as she ascends the lighthouse stairs, the storm raging on outside, and an eerie darkness at the top, a darkness that hasn&#x27;t been seen in sixty years</p>
+    <span class="no-audio">Narration audio not generated yet</span>
+  </div>
+  <div class="frame-grid">
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A lighthouse at night with a stormy sea in the background and lightning illuminating the dark sky</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">005</div>
+  <div class="frame-meta">
+    <span class="cam" title="Zoom in"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 2H6M2 2V6M14 2H10M14 2V6M2 14H6M2 14V10M14 14H10M14 14V10" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Zoom in</span>
+    <span class="dur">4.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;This is the world Mira finds herself in, as she ascends the lighthouse stairs&rdquo;</p>
+    <p class="desc">A lighthouse at night with a stormy sea in the background and lightning illuminating the dark sky<br><br><span class="detail-label">Image prompt</span><br>A lighthouse at night with a stormy sea in the background and lightning illuminating the dark sky, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">Mira climbing the lighthouse stairs with the storm visible through the windows, her face lit by flashes of lightning</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">006</div>
+  <div class="frame-meta">
+    <span class="cam" title="Pan left"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pan left</span>
+    <span class="dur">5.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;as she ascends the lighthouse stairs, the storm raging on outside&rdquo;</p>
+    <p class="desc">Mira climbing the lighthouse stairs with the storm visible through the windows, her face lit by flashes of lightning<br><br><span class="detail-label">Image prompt</span><br>Mira, the protagonist, a young woman with a connection to the lighthouse and its history, climbing the lighthouse stairs with the storm visible through the windows, her face lit by flashes of lightning, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A close-up of the top of the stairs with an eerie, darkened room at the top, shadows cast everywhere</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">007</div>
+  <div class="frame-meta">
+    <span class="cam" title="Static"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>Static</span>
+    <span class="dur">3.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;and an eerie darkness at the top&rdquo;</p>
+    <p class="desc">A close-up of the top of the stairs with an eerie, darkened room at the top, shadows cast everywhere<br><br><span class="detail-label">Image prompt</span><br>A close-up of the top of the stairs with an eerie, darkened room at the top, shadows cast everywhere, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A shadowy figure or presence looming in the darkness, with an old clock or calendar in the foreground showing sixty years</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">008</div>
+  <div class="frame-meta">
+    <span class="cam" title="Zoom out"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5 3H1M1 3V7M11 3H15M15 3V7M5 13H1M1 13V9M11 13H15M15 13V9" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Zoom out</span>
+    <span class="dur">2.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;a darkness that hasn&#x27;t been seen in sixty years&rdquo;</p>
+    <p class="desc">A shadowy figure or presence looming in the darkness, with an old clock or calendar in the foreground showing sixty years<br><br><span class="detail-label">Image prompt</span><br>A shadowy figure or presence looming in the darkness, with an old clock or calendar in the foreground showing sixty years, with the camera zooming out. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article></div>
+</section>
+<section class="segment">
+  <div class="segment-head">
+    <span class="segment-id">seg_03</span>
+    <p class="segment-text">But Mira&#x27;s not just any ordinary person, she&#x27;s the keeper of her grandmother&#x27;s legacy, and with those words, she holds the power to bring light back to the darkness, to restore hope in a desperate situation</p>
+    <span class="no-audio">Narration audio not generated yet</span>
+  </div>
+  <div class="frame-grid">
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A mysterious old woman handing a glowing crystal to a young girl</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">009</div>
+  <div class="frame-meta">
+    <span class="cam" title="Pan left"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pan left</span>
+    <span class="dur">4.8s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;But Mira&#x27;s not just any ordinary person, she&#x27;s the keeper of her grandmother&#x27;s legacy&rdquo;</p>
+    <p class="desc">A mysterious old woman handing a glowing crystal to a young girl<br><br><span class="detail-label">Image prompt</span><br>A mysterious old woman, Mira&#x27;s grandmother, a figure from Mira&#x27;s past who taught her the words to restore the light, handing a glowing crystal to a young girl, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A close-up of the glowing crystal with words etched into its surface</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">010</div>
+  <div class="frame-meta">
+    <span class="cam" title="Zoom in"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 2H6M2 2V6M14 2H10M14 2V6M2 14H6M2 14V10M14 14H10M14 14V10" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Zoom in</span>
+    <span class="dur">4.8s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;and with those words, she holds the power&rdquo;</p>
+    <p class="desc">A close-up of the glowing crystal with words etched into its surface<br><br><span class="detail-label">Image prompt</span><br>A close-up of the glowing crystal with words etched into its surface, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A dark fantasy landscape with a faint light on the horizon</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">011</div>
+  <div class="frame-meta">
+    <span class="cam" title="Static"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>Static</span>
+    <span class="dur">2.4s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;to bring light back to the darkness&rdquo;</p>
+    <p class="desc">A dark fantasy landscape with a faint light on the horizon<br><br><span class="detail-label">Image prompt</span><br>A dark fantasy landscape with a faint light on the horizon, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A desperate crowd looking up at a figure in the distance with a glowing light</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">012</div>
+  <div class="frame-meta">
+    <span class="cam" title="Pan right"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pan right</span>
+    <span class="dur">2.4s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;to restore hope in a desperate situation&rdquo;</p>
+    <p class="desc">A desperate crowd looking up at a figure in the distance with a glowing light<br><br><span class="detail-label">Image prompt</span><br>A desperate crowd looking up at a figure in the distance with a glowing light, with the camera panning right. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article></div>
+</section>
+<section class="segment">
+  <div class="segment-head">
+    <span class="segment-id">seg_04</span>
+    <p class="segment-text">And when the light flickers back to life, it reveals a sight that&#x27;s both beautiful and melancholic, a ship struggling to stay afloat in the storm, a symbol of the fragility of life and the power of human resilience</p>
+    <span class="no-audio">Narration audio not generated yet</span>
+  </div>
+  <div class="frame-grid">
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">a dark scene with a faint light flickering in the distance</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">013</div>
+  <div class="frame-meta">
+    <span class="cam" title="Pan left"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pan left</span>
+    <span class="dur">4.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;And when the light flickers back to life&rdquo;</p>
+    <p class="desc">a dark scene with a faint light flickering in the distance<br><br><span class="detail-label">Image prompt</span><br>A dark scene with a faint light flickering in the distance, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">a ship in the storm, struggling to stay afloat with waves crashing against it</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">014</div>
+  <div class="frame-meta">
+    <span class="cam" title="Zoom in"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 2H6M2 2V6M14 2H10M14 2V6M2 14H6M2 14V10M14 14H10M14 14V10" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Zoom in</span>
+    <span class="dur">6.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;it reveals a sight that&#x27;s both beautiful and melancholic, a ship struggling to stay afloat in the storm&rdquo;</p>
+    <p class="desc">a ship in the storm, struggling to stay afloat with waves crashing against it<br><br><span class="detail-label">Image prompt</span><br>A ship in the storm, struggling to stay afloat with waves crashing against it, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">a close-up of a figure on the ship, clinging to the rigging for dear life</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">015</div>
+  <div class="frame-meta">
+    <span class="cam" title="Static"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>Static</span>
+    <span class="dur">5.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;a symbol of the fragility of life&rdquo;</p>
+    <p class="desc">a close-up of a figure on the ship, clinging to the rigging for dear life<br><br><span class="detail-label">Image prompt</span><br>A close-up of a figure on the ship, clinging to the rigging for dear life, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">the ship in the distance, still afloat, with the storm raging on</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">016</div>
+  <div class="frame-meta">
+    <span class="cam" title="Zoom out"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5 3H1M1 3V7M11 3H15M15 3V7M5 13H1M1 13V9M11 13H15M15 13V9" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Zoom out</span>
+    <span class="dur">0.6s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;and the power of human resilience&rdquo;</p>
+    <p class="desc">the ship in the distance, still afloat, with the storm raging on<br><br><span class="detail-label">Image prompt</span><br>The ship in the distance, still afloat, with the storm raging on, with the camera zooming out. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article></div>
+</section>
+<section class="segment">
+  <div class="segment-head">
+    <span class="segment-id">seg_05</span>
+    <p class="segment-text">This moment marks a turning point in the story, a moment where Mira&#x27;s actions have unforeseen consequences, and the fate of those around her hangs in the balance</p>
+    <span class="no-audio">Narration audio not generated yet</span>
+  </div>
+  <div class="frame-grid">
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A dramatic illustration of Mira standing at a crossroads with dark stormy skies in the background</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">017</div>
+  <div class="frame-meta">
+    <span class="cam" title="Pan left"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pan left</span>
+    <span class="dur">3.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;This moment marks a turning point in the story&rdquo;</p>
+    <p class="desc">A dramatic illustration of Mira standing at a crossroads with dark stormy skies in the background<br><br><span class="detail-label">Image prompt</span><br>Mira standing at a crossroads with dark stormy skies in the background, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A close-up of Mira&#x27;s worried face with a hint of determination in her eyes</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">018</div>
+  <div class="frame-meta">
+    <span class="cam" title="Zoom in"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 2H6M2 2V6M14 2H10M14 2V6M2 14H6M2 14V10M14 14H10M14 14V10" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Zoom in</span>
+    <span class="dur">4.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;a moment where Mira&#x27;s actions have unforeseen consequences&rdquo;</p>
+    <p class="desc">A close-up of Mira&#x27;s worried face with a hint of determination in her eyes<br><br><span class="detail-label">Image prompt</span><br>A close-up of Mira&#x27;s worried face with a hint of determination in her eyes, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">An image of people around Mira, their faces filled with concern and uncertainty</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">019</div>
+  <div class="frame-meta">
+    <span class="cam" title="Pan right"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pan right</span>
+    <span class="dur">4.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;and the fate of those around her hangs in the balance&rdquo;</p>
+    <p class="desc">An image of people around Mira, their faces filled with concern and uncertainty<br><br><span class="detail-label">Image prompt</span><br>An image of people around Mira, their faces filled with concern and uncertainty, with the camera panning right. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A wide shot of the entire scene with Mira at the center, the stormy skies looming above</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">020</div>
+  <div class="frame-meta">
+    <span class="cam" title="Static"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>Static</span>
+    <span class="dur">0.2s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;&rdquo;</p>
+    <p class="desc">A wide shot of the entire scene with Mira at the center, the stormy skies looming above<br><br><span class="detail-label">Image prompt</span><br>A wide shot of the entire scene with Mira at the center, the stormy skies looming above, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article></div>
+</section>
+<section class="segment">
+  <div class="segment-head">
+    <span class="segment-id">seg_06</span>
+    <p class="segment-text">So, what do you think will happen next, will Mira&#x27;s actions be enough to save the ship, or will the storm consume everything in its path, let&#x27;s dive into the story and find out</p>
+    <span class="no-audio">Narration audio not generated yet</span>
+  </div>
+  <div class="frame-grid">
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A space ship in distress, with a stormy background and Mira standing on the bridge, looking concerned</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">021</div>
+  <div class="frame-meta">
+    <span class="cam" title="Pan left"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pan left</span>
+    <span class="dur">4.0s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;So, what do you think will happen next, will Mira&#x27;s actions be enough to save the ship&rdquo;</p>
+    <p class="desc">A space ship in distress, with a stormy background and Mira standing on the bridge, looking concerned<br><br><span class="detail-label">Image prompt</span><br>A space ship in distress, with a stormy background and Mira standing on the bridge, looking concerned, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A close-up of Mira&#x27;s face, with a determined look, and a faint image of the ship&#x27;s controls in the background</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">022</div>
+  <div class="frame-meta">
+    <span class="cam" title="Zoom in"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 2H6M2 2V6M14 2H10M14 2V6M2 14H6M2 14V10M14 14H10M14 14V10" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Zoom in</span>
+    <span class="dur">4.8s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;or will the storm consume everything in its path&rdquo;</p>
+    <p class="desc">A close-up of Mira&#x27;s face, with a determined look, and a faint image of the ship&#x27;s controls in the background<br><br><span class="detail-label">Image prompt</span><br>A close-up of Mira&#x27;s face, with a determined look, and a faint image of the ship&#x27;s controls in the background, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article>
+<article class="frame is-pending" tabindex="0" onclick="this.classList.toggle('is-open')"
+         onkeydown="if(event.key==='Enter')this.classList.toggle('is-open')">
+  <div class="frame-media"><div class="placeholder-text">A wide shot of the space ship being hit by lightning, with debris and sparks flying everywhere</div></div>
+  <div class="frame-rail" aria-hidden="true"></div>
+  <div class="frame-tab">023</div>
+  <div class="frame-meta">
+    <span class="cam" title="Static"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>Static</span>
+    <span class="dur">4.8s</span>
+  </div>
+  <div class="frame-detail">
+    <p class="snippet">&ldquo;let&#x27;s dive into the story and find out&rdquo;</p>
+    <p class="desc">A wide shot of the space ship being hit by lightning, with debris and sparks flying everywhere<br><br><span class="detail-label">Image prompt</span><br>A wide shot of the space ship being hit by lightning, with debris and sparks flying everywhere, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.</p>
+  </div>
+</article></div>
+</section>
+
+  <footer>
+    This page is read-only and regenerated by <code>make_review_sheet.py</code> — it doesn't
+    approve anything itself. Click any frame to see its full description and image prompt.
+    When everything here looks right:<br>
+    <code>python run_pipeline.py --project test_run --approve</code>
+  </footer>
+</div>
+</body>
+</html>

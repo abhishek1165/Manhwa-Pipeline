@@ -1,0 +1,27 @@
+{
+  "working_title": "The Night the Lighthouse Went Dark",
+  "hook": "For sixty years, this lighthouse never went dark. Until one storm.",
+  "segments": [
+    {
+      "id": "seg_01",
+      "section_type": "hook",
+      "narration_text": "For sixty years, this lighthouse never went dark. Until one storm, and one girl who had to figure out why.",
+      "beat_ids": ["beat_01"],
+      "est_duration_sec": 6.4
+    },
+    {
+      "id": "seg_02",
+      "section_type": "body",
+      "narration_text": "Mira had made this climb a thousand times. But never like this — wind tearing through the stones, the sea swallowing the dock below. And at the top, something that had never happened in her lifetime: the lamp was dark.",
+      "beat_ids": ["beat_01", "beat_02"],
+      "est_duration_sec": 12.8
+    },
+    {
+      "id": "seg_03",
+      "section_type": "body",
+      "narration_text": "She didn't reach for tools. She reached for words — old ones, passed down from her grandmother, that were never really about the lamp at all. And when the mechanism finally answered, it didn't just relight a room. It found a ship in the dark that no one else knew was there.",
+      "beat_ids": ["beat_03"],
+      "est_duration_sec": 15.2
+    }
+  ]
+}

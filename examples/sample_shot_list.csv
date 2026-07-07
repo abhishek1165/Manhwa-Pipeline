@@ -1,0 +1,6 @@
+shot_id,segment_id,start_sec,duration_sec,visual_description,camera_movement,narration_snippet
+shot_001,seg_01,0,6.4,"Wide shot of a lone stone lighthouse on a storm-battered cliff, waves crashing far below, lightning on the horizon",zoom_in,"For sixty years, this lighthouse never went dark."
+shot_002,seg_02,0,6.5,"Mira climbing a narrow spiral staircase inside the lighthouse, wind whistling through cracks in old stone",pan_right,Mira had made this climb a thousand times.
+shot_003,seg_02,6.5,6.3,"Close-up on the lamp room: the great lens sitting dark and still, storm visible through the surrounding glass",static,the lamp was dark.
+shot_004,seg_03,0,7.6,"Close-up of Mira's hand pressed against cold glass, eyes closed, lips moving in quiet recitation",zoom_in,She didn't reach for tools. She reached for words.
+shot_005,seg_03,7.6,7.6,"The lamp bursts back to life, a golden beam sweeping out across the storm toward a distant, half-hidden ship",zoom_out,it found a ship in the dark that no one else knew was there.

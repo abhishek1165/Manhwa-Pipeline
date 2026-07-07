@@ -1,0 +1,54 @@
+{
+  "summary": "Mira climbs the lighthouse stairs during a storm, finding the lamp dark for the first time in sixty years. She uses her grandmother's words to restore the light, which then reveals a ship in the distance. This pivotal moment marks a turning point, as Mira's actions have unforeseen consequences. The scene is set against the backdrop of a raging storm, emphasizing the isolation and danger of Mira's situation.",
+  "key_beats": [
+    {
+      "id": "beat_01",
+      "description": "Mira climbs the lighthouse stairs at night during a storm",
+      "emotional_tone": "tense",
+      "importance": "high"
+    },
+    {
+      "id": "beat_02",
+      "description": "The lamp at the top of the lighthouse is found to be dark",
+      "emotional_tone": "ominous",
+      "importance": "medium"
+    },
+    {
+      "id": "beat_03",
+      "description": "Mira uses her grandmother's words to restore the light",
+      "emotional_tone": "hopeful",
+      "importance": "high"
+    },
+    {
+      "id": "beat_04",
+      "description": "The restored light reveals a ship in the storm",
+      "emotional_tone": "melancholic",
+      "importance": "high"
+    }
+  ],
+  "characters": [
+    {
+      "name": "Mira",
+      "description": "The protagonist, a young woman with a connection to the lighthouse and its history"
+    },
+    {
+      "name": "Mira's grandmother",
+      "description": "A figure from Mira's past who taught her the words to restore the light"
+    }
+  ],
+  "settings": [
+    "The lighthouse",
+    "The dock below",
+    "The stormy sea"
+  ],
+  "themes": [
+    "Isolation",
+    "Family legacy",
+    "The power of tradition and knowledge"
+  ],
+  "notable_moments": [
+    "The sound of the wind screaming through the gaps in the old stone",
+    "The moment the lamp's mechanism clicks back to life",
+    "The golden path of light cutting through the storm"
+  ]
+}

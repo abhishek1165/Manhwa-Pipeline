@@ -1,0 +1,139 @@
+{
+  "shot_prompts": [
+    {
+      "shot_id": "shot_001",
+      "prompt": "A dark and stormy night with lightning illuminating an old, abandoned lighthouse in the distance, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_002",
+      "prompt": "A close-up of the old lighthouse's door, with wind-blown rain hitting it and the sound of the wind screaming through the gaps, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_003",
+      "prompt": "The interior of the lighthouse, dark and dusty, with cobwebs covering old furniture and a staircase leading up to the beacon, with the camera panning right. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_004",
+      "prompt": "A dark and rusty old beacon, with a sign indicating it has been dark for sixty years, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_005",
+      "prompt": "A lighthouse at night with a stormy sea in the background and lightning illuminating the dark sky, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_006",
+      "prompt": "Mira, the protagonist, a young woman with a connection to the lighthouse and its history, climbing the lighthouse stairs with the storm visible through the windows, her face lit by flashes of lightning, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_007",
+      "prompt": "A close-up of the top of the stairs with an eerie, darkened room at the top, shadows cast everywhere, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_008",
+      "prompt": "A shadowy figure or presence looming in the darkness, with an old clock or calendar in the foreground showing sixty years, with the camera zooming out. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_009",
+      "prompt": "A mysterious old woman, Mira's grandmother, a figure from Mira's past who taught her the words to restore the light, handing a glowing crystal to a young girl, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_010",
+      "prompt": "A close-up of the glowing crystal with words etched into its surface, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_011",
+      "prompt": "A dark fantasy landscape with a faint light on the horizon, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_012",
+      "prompt": "A desperate crowd looking up at a figure in the distance with a glowing light, with the camera panning right. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_013",
+      "prompt": "A dark scene with a faint light flickering in the distance, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_014",
+      "prompt": "A ship in the storm, struggling to stay afloat with waves crashing against it, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_015",
+      "prompt": "A close-up of a figure on the ship, clinging to the rigging for dear life, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_016",
+      "prompt": "The ship in the distance, still afloat, with the storm raging on, with the camera zooming out. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_017",
+      "prompt": "Mira standing at a crossroads with dark stormy skies in the background, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_018",
+      "prompt": "A close-up of Mira's worried face with a hint of determination in her eyes, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_019",
+      "prompt": "An image of people around Mira, their faces filled with concern and uncertainty, with the camera panning right. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_020",
+      "prompt": "A wide shot of the entire scene with Mira at the center, the stormy skies looming above, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_021",
+      "prompt": "A space ship in distress, with a stormy background and Mira standing on the bridge, looking concerned, with the camera panning left. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_022",
+      "prompt": "A close-up of Mira's face, with a determined look, and a faint image of the ship's controls in the background, with the camera zooming in. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_023",
+      "prompt": "A wide shot of the space ship being hit by lightning, with debris and sparks flying everywhere, with a static camera. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "aspect_ratio": "16:9"
+    }
+  ],
+  "thumbnail_prompts": [
+    {
+      "id": "thumbnail_001",
+      "prompt": "Alone in a stormy night, with the only sound being the wind screaming through the gaps of an old lighthouse, and the only light coming from a beacon that's been dark for sixty years. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "concept": "Desolate Lighthouse Scene",
+      "text_overlay_suggestion": "The Light in the Storm"
+    },
+    {
+      "id": "thumbnail_002",
+      "prompt": "Mira, a young woman with a connection to the lighthouse and its history, standing at the entrance of the lighthouse, looking up at the dark and stormy sky. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "concept": "Protagonist Introduction",
+      "text_overlay_suggestion": "A journey begins"
+    },
+    {
+      "id": "thumbnail_003",
+      "prompt": "A mysterious old woman, Mira's grandmother, handing a glowing crystal to a young girl, with a stormy background and an old, abandoned lighthouse in the distance. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette, consistent character designs across scenes.",
+      "concept": "Passing Down the Legacy",
+      "text_overlay_suggestion": "A family secret revealed"
+    }
+  ]
+}

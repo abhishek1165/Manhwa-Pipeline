@@ -1,0 +1,54 @@
+{
+  "shot_prompts": [
+    {
+      "shot_id": "shot_001",
+      "prompt": "A lone stone lighthouse on a storm-battered cliff at night, waves crashing far below, lightning on the horizon. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette.",
+      "negative_prompt": "photorealistic, text, watermark, blurry",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_002",
+      "prompt": "Mira, a young woman in a weathered coat, climbing a narrow spiral stone staircase inside a lighthouse, wind visibly whistling through cracks in the old stone walls. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette.",
+      "negative_prompt": "photorealistic, text, watermark, extra limbs",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_003",
+      "prompt": "Close-up of a great lighthouse lens sitting dark and still in its lamp room, storm visible through the surrounding glass. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette.",
+      "negative_prompt": "photorealistic, text, watermark",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_004",
+      "prompt": "Close-up of Mira's hand pressed against cold lamp-room glass, eyes closed, lips slightly parted in quiet recitation, warm reflected light on her face. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette.",
+      "negative_prompt": "photorealistic, text, watermark, extra fingers",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "shot_id": "shot_005",
+      "prompt": "A lighthouse lamp bursting back to life, a golden beam sweeping out across a dark storm toward a distant, half-hidden ship. Consistent digital illustration style (not photorealistic), warm cinematic lighting, painterly texture, widescreen composition, muted cohesive color palette.",
+      "negative_prompt": "photorealistic, text, watermark",
+      "aspect_ratio": "16:9"
+    }
+  ],
+  "thumbnail_prompts": [
+    {
+      "id": "thumb_a",
+      "prompt": "Dramatic close-up of a dark lighthouse lamp room with a single crack of golden light just beginning to appear, storm raging outside. Consistent digital illustration style, warm cinematic lighting, painterly texture, bold widescreen composition.",
+      "concept": "Mystery/darkness angle — the lamp is out, tension before the fix",
+      "text_overlay_suggestion": "THE LAMP WENT DARK"
+    },
+    {
+      "id": "thumb_b",
+      "prompt": "Wide dramatic shot of a stone lighthouse at night with a brilliant golden beam cutting through a storm toward a distant ship. Consistent digital illustration style, warm cinematic lighting, painterly texture, bold widescreen composition.",
+      "concept": "Payoff angle — the dramatic beam/rescue moment",
+      "text_overlay_suggestion": "60 YEARS. ONE STORM."
+    },
+    {
+      "id": "thumb_c",
+      "prompt": "Mira in silhouette against the glowing lamp mechanism, hand pressed to the glass, storm visible behind her. Consistent digital illustration style, warm cinematic lighting, painterly texture, bold widescreen composition.",
+      "concept": "Character/emotion angle — her quiet determination",
+      "text_overlay_suggestion": "SHE KNEW THE WORDS"
+    }
+  ]
+}
